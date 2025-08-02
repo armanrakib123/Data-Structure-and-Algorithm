@@ -1,7 +1,7 @@
 //🔹 ১. Palindrome (প্যালিনড্রোম)
 //📌 কী?
 //একটি স্ট্রিং যদি সামনে থেকে এবং পেছন দিক থেকে একই রকম পড়া যায়, তাহলে সেটি প্যালিনড্রোম।
-//উদাহরণ: "madam", "level", "racecar"
+//উদাহরণ: "madam", "level"
 
 public class Palindrome {
     public static boolean isPalindrome(String s) {
