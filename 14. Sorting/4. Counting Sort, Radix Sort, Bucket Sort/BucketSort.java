@@ -1,41 +1,56 @@
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Arrays;
 
 public class BucketSort {
-    public static void bucketSort(float[] arr) {
+
+    public void bucketSort(float[] arr) {
         int n = arr.length;
-        if (n <= 0) return;
+        if (n == 0) return;
 
-        // Create empty buckets
-        @SuppressWarnings("unchecked")
+        // 1. বালতি তৈরি (এখানে n সংখ্যক বালতি ব্যবহার করা হচ্ছে)
+        // ArrayList এর একটি অ্যারে তৈরি করা হচ্ছে
         ArrayList<Float>[] buckets = new ArrayList[n];
+
+        // প্রতিটি বালতিকে ইনিশিয়ালাইজ করা
         for (int i = 0; i < n; i++) {
-            buckets[i] = new ArrayList<>();
+            buckets[i] = new ArrayList<Float>();
         }
 
-        // Put array elements into buckets
-        for (float num : arr) {
-            int idx = (int)(num * n); // index = num*n
-            buckets[idx].add(num);
+        // 2. বালতিতে বন্টন: ইনপুট উপাদানগুলিকে বালতিতে রাখা
+        // উপাদানগুলিকে 0 থেকে n-1 পর্যন্ত ইনডেক্সে ম্যাপ করা
+        for (int i = 0; i < n; i++) {
+            int bucketIndex = (int) (arr[i] * n); // উদাহরণস্বরূপ: 0.897 * 10 = 8.97 -> 8
+            buckets[bucketIndex].add(arr[i]);
         }
 
-        // Sort each bucket
+        // 3. প্রতিটি বালতি সর্ট করা
+        // Collections.sort() ব্যবহার করা হয়েছে, যা TimSort (MergeSort/InsertionSort এর হাইব্রিড) ব্যবহার করে
         for (int i = 0; i < n; i++) {
             Collections.sort(buckets[i]);
         }
 
-        // Concatenate all buckets
+        // 4. বালতি থেকে উপাদানগুলিকে একত্রিত করে মূল অ্যারেতে রাখা
         int index = 0;
         for (int i = 0; i < n; i++) {
-            for (float num : buckets[i]) {
-                arr[index++] = num;
+            for (float val : buckets[i]) {
+                arr[index++] = val;
             }
         }
     }
 
     public static void main(String[] args) {
-        float[] arr = {0.42f, 0.32f, 0.23f, 0.52f, 0.25f, 0.47f, 0.51f};
-        bucketSort(arr);
+        float[] arr = {0.897f, 0.565f, 0.656f, 0.1234f, 0.665f, 0.3434f};
+        System.out.println("Original array: " + Arrays.toString(arr));
 
-        for (float x : arr) System.out.print(x + " ");
+        BucketSort sorter = new BucketSort();
+        sorter.bucketSort(arr);
+
+        System.out.println("Sorted array: " + Arrays.toString(arr));
+
+        float[] arr2 = {0.4f, 0.1f, 0.9f, 0.6f, 0.2f, 0.7f};
+        System.out.println("Original array 2: " + Arrays.toString(arr2));
+        sorter.bucketSort(arr2);
+        System.out.println("Sorted array 2: " + Arrays.toString(arr2));
     }
 }
