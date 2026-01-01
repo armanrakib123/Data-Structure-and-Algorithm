@@ -1,99 +1,101 @@
-// নোডের গঠন
 class Node {
-    int data;
-    Node next;
+    int data;     // ডেটা রাখার জন্য ভ্যারিয়েবল
+    Node next;    // পরবর্তী নোডের রেফারেন্স রাখার জন্য
 
-    // কনস্ট্রাকটর
-    Node(int data) {
+    // কনস্ট্রাক্টর
+    public Node(int data) {
         this.data = data;
-        this.next = null; // শুরুতে next পয়েন্টার null থাকবে
+        this.next = null; // ডিফল্টভাবে next পয়েন্টার null থাকে
     }
 }
 
 public class MyLinkedList {
-    Node head; // লিস্টের প্রথম নোড
+    Node head; // লিঙ্কড লিস্টের প্রথম নোড (হেড)
 
-    // Method 1: শেষে নতুন Node যোগ করা (Insertion at the end)
-    public void addLast(int data) {
+    // মেথড ১: লিস্টের শেষে একটি নতুন নোড যোগ করা
+    public void insert(int data) {
         Node newNode = new Node(data);
 
-        // যদি লিস্ট খালি থাকে, তবে নতুন নোডটিই head হবে
+        // যদি লিস্ট খালি থাকে, তবে নতুন নোডটিই হেড হবে
         if (head == null) {
             head = newNode;
-            return;
-        }
-
-        // শেষ নোডটি খুঁজে বের করার জন্য ট্রাভার্স করা
-        Node currentNode = head;
-        while (currentNode.next != null) {
-            currentNode = currentNode.next;
-        }
-
-        // শেষ নোডের সাথে নতুন নোডটি যুক্ত করা
-        currentNode.next = newNode;
-    }
-
-    // Method 2: শুরুতে নতুন Node যোগ করা (Insertion at the beginning)
-    public void addFirst(int data) {
-        Node newNode = new Node(data);
-        newNode.next = head; // নতুন নোডের next হবে বর্তমান head
-        head = newNode;      // নতুন নোডটিই এখন নতুন head
-    }
-
-    // Method 3: একটি নির্দিষ্ট ডেটার নোড ডিলিট করা (Deletion by value)
-    public void delete(int data) {
-        // যদি লিস্ট খালি থাকে
-        if (head == null) {
-            return;
-        }
-
-        // যদি head নোডটিই ডিলিট করতে হয়
-        if (head.data == data) {
-            head = head.next;
-            return;
-        }
-
-        // ডিলিট করার নোড এবং তার আগের নোড খুঁজে বের করা
-        Node currentNode = head;
-        Node previousNode = null;
-        while (currentNode != null && currentNode.data != data) {
-            previousNode = currentNode;
-            currentNode = currentNode.next;
-        }
-
-        // যদি ডেটাটি খুঁজে পাওয়া যায়
-        if (currentNode != null) {
-            previousNode.next = currentNode.next;
+        } else {
+            // অন্যথায়, লিস্টের শেষ পর্যন্ত যাও
+            Node last = head;
+            while (last.next != null) {
+                last = last.next;
+            }
+            // শেষ নোডের next-এ নতুন নোডটি যোগ করো
+            last.next = newNode;
         }
     }
 
-    // Method 4: লিস্টটি প্রিন্ট করা
-    public void printList() {
-        if (head == null) {
-            System.out.println("List is empty.");
+    // মেথড ২: লিঙ্কড লিস্টের সকল উপাদান প্রদর্শন করা
+    public void display() {
+        Node current = head;
+        if (current == null) {
+            System.out.println("লিঙ্কড লিস্টটি খালি।");
+            return;
+        }
+        System.out.print("লিঙ্কড লিস্ট: ");
+        while (current != null) {
+            System.out.print(current.data + " -> ");
+            current = current.next; // পরবর্তী নোডে যাও
+        }
+        System.out.println("NULL");
+    }
+
+    // মেথড ৩: একটি নির্দিষ্ট ডেটা ডিলিট করা
+    public void delete(int key) {
+        Node current = head, prev = null;
+
+        // কেস ১: যদি হেড নোডেই ডিলিট করার ডেটাটি থাকে
+        if (current != null && current.data == key) {
+            head = current.next; // হেড পরিবর্তন করে দাও
+            System.out.println(key + " কে ডিলিট করা হয়েছে।");
             return;
         }
 
-        Node currentNode = head;
-        while (currentNode != null) {
-            System.out.print(currentNode.data + " -> ");
-            currentNode = currentNode.next;
+        // কেস ২: অন্য কোনো নোডে ডেটাটি খোঁজা
+        while (current != null && current.data != key) {
+            prev = current;
+            current = current.next;
         }
-        System.out.println("null");
+
+        // যদি ডেটাটি পাওয়া যায়
+        if (current != null) {
+            prev.next = current.next; // লিঙ্কটি পরিবর্তন করে বর্তমান নোডকে বাদ দাও
+            System.out.println(key + " কে ডিলিট করা হয়েছে।");
+        }
+
+        // যদি ডেটাটি খুঁজে পাওয়া না যায়
+        if (current == null) {
+            System.out.println(key + " লিস্টে খুঁজে পাওয়া যায়নি।");
+        }
     }
+
 
     public static void main(String[] args) {
         MyLinkedList list = new MyLinkedList();
 
-        list.addLast(10);
-        list.addLast(20);
-        list.addLast(30);
-        list.printList(); // আউটপুট: 10 -> 20 -> 30 -> null
+        // কিছু ডেটা ইনসার্ট করা
+        list.insert(10);
+        list.insert(20);
+        list.insert(30);
+        list.insert(40);
 
-        list.addFirst(5);
-        list.printList(); // আউটপুট: 5 -> 10 -> 20 -> 30 -> null
+        // পুরো লিস্ট প্রদর্শন করা
+        list.display(); // আউটপুট: 10 -> 20 -> 30 -> 40 -> NULL
 
-        list.delete(20);
-        list.printList(); // আউটপুট: 5 -> 10 -> 30 -> null
+        // একটি ডেটা ডিলিট করা (মাঝখান থেকে)
+        list.delete(30);
+        list.display(); // আউটপুট: 10 -> 20 -> 40 -> NULL
+
+        // প্রথম ডেটা ডিলিট করা
+        list.delete(10);
+        list.display(); // আউটপুট: 20 -> 40 -> NULL
+
+        // যে ডেটা লিস্টে নেই, তা ডিলিট করার চেষ্টা
+        list.delete(100); // আউটপুট: 100 লিস্টে খুঁজে পাওয়া যায়নি।
     }
 }
