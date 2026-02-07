@@ -3,7 +3,7 @@
 // For example, "listen" is an anagram of "silent".
 
 import java.util.*;
-public class Anagram {
+public class Anagram_1 {
     public static void anagram(String str1, String str2) {
         int m = str1.length();
         HashMap<Character, Integer> mp = new HashMap<>();
