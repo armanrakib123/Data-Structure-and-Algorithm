@@ -1,10 +1,3 @@
-"""
-Function to Reverse an Array
-
-Takes in an Array and Returns an New Array
-"""
-
-
 def reverse(arr):
     new_arr = []
 

@@ -1,9 +1,3 @@
-"""
-Function to insert a new element at a given position
-
-Takes the position of an array and an element as arguments
-"""
-
 arr = [1, 2, 3, 5]
 
 def insert(arr, index, successor):

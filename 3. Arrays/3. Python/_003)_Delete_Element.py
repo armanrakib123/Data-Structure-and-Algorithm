@@ -1,12 +1,3 @@
-"""
-Function to delete an element in an array
-
-Takes in an array and an element to delete
-
-Returns an new Array
-"""
-
-
 def delete(arr, element):
     if element not in arr:
         return "no such element exist in array"

@@ -1,8 +1,3 @@
-"""
-Function to rotate an the first element
-"""
-
-
 def left_rotate(arr, num):
     tmp = arr[0]
 
