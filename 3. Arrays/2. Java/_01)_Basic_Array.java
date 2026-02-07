@@ -1,8 +1,6 @@
 import java.util.Scanner;
 
 class BasicArray {
-    /* A Method For Creating Array List */
-    /* SINGAL DIMENTIONAL ARRAY */
     public static void Create_array(int arr[]) {
         /* Declaration */
         int array[] = new int[5];
@@ -15,10 +13,8 @@ class BasicArray {
         array[4] = 65;
 
         /* Print array with Index */
-        System.out.println("Print Arrays With Index");
-        System.out.println(array[0]);
 
-        System.out.println("Print All Arrays With Loop");
+        System.out.println(array[0]);
 
         /* Print all array with iteration */
         for (int i = 0; i < array.length; i++) {
@@ -27,7 +23,6 @@ class BasicArray {
 
         /* Getting Input From User to store Data Into Array */
         Scanner input = new Scanner(System.in);
-
         System.out.print("How many Elements you wanna Add ?: ");
         int n = input.nextInt();
 

@@ -11,6 +11,7 @@ class MergeArrayExample1 {
         for (int i = 0; i < n; i++) {
             firstArray[i] = input.nextInt();
         }
+        
         System.out.print("Enter Number of Second Array's Element: ");
         int n1 = input.nextInt();
         System.out.println("Enter " + n1 + " Elements: ");

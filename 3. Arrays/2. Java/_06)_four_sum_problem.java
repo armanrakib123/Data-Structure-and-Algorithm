@@ -1,3 +1,4 @@
+import java.util.*;
 class Solution {
     public List<List<Integer>> fourSum(int[] nums, int target) {
         List<List<Integer>> res=new ArrayList<>();
@@ -24,17 +25,22 @@ class Solution {
                         li.add(nums[left]);
                         li.add(nums[right]);
                         res.add(li);
-                        
+
                         while(left<right && nums[left]==li.get(2) ) left++;
-                        
+
                         while(left<right && nums[right]==li.get(3)) right--;
                     }
                 }
                 while(j+1<nums.length && nums[j]==nums[j+1]) j++;
             }
-            
             while(i+1<nums.length && nums[i]==nums[i+1]) i++;
         }
         return res;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Solution solution = new Solution();
+        System.out.println(solution.fourSum(new int[]{1,2,3,4,5,6,7,8,9,10}, 10));
     }
 }
