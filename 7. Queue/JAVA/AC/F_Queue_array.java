@@ -1,4 +1,4 @@
-public class Queue_array {
+public class F_Queue_array {
 
     static class Queue{
         static int arr[];

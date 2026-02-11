@@ -12,12 +12,9 @@ public class bin_to_decimal {
             num1=num1/10;
         }
         System.out.println("decimal number of "+myNum+" is : "+decNum);
-        
     }
 
     public static void main(String args[]) {
         bintodeci(111);
-    }
-
-    
+    }   
 }

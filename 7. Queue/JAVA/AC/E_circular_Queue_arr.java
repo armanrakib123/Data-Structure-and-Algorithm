@@ -1,4 +1,4 @@
-public class circular_Queue_arr {
+public class E_circular_Queue_arr {
 
     static class Queue {
         static int arr[];

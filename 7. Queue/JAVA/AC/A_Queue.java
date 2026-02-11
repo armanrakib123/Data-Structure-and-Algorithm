@@ -1,5 +1,5 @@
 import java.util.*;
-public class Queue_JCV {
+public class A_Queue {
 
     public static void main(String args[]){
         Queue <Integer> q = new LinkedList<>();
@@ -18,9 +18,5 @@ public class Queue_JCV {
         }
 
         System.out.print(q.isEmpty());
-
-    
-
     }
-    
 }

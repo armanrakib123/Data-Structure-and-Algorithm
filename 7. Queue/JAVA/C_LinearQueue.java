@@ -1,9 +1,9 @@
-public class LinearQueue {
+public class C_LinearQueue {
     int size;
     int front, rear;
     int[] queue;
 
-    public LinearQueue(int size) {
+    public C_LinearQueue(int size) {
         this.size = size;
         queue = new int[size];
         front = 0;
@@ -61,7 +61,7 @@ public class LinearQueue {
 
 
     public static void main(String[] args) {
-        LinearQueue q = new LinearQueue(5);
+        C_LinearQueue q = new C_LinearQueue(5);
 
         q.enqueue(10);
         q.enqueue(20);

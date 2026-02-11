@@ -9,19 +9,12 @@ public class function_factorial {
             num--; }
        
             return fact;
-       
-         
     }
     public static void main(String args[]) {
 
         Scanner sc = new Scanner(System.in);
         int a = sc.nextInt();
-
         int factis = fact(a);
-
         System.out.println(factis);
-
-        
     }
-    
 }

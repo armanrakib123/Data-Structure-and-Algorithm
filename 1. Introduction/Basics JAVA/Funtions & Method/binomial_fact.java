@@ -17,21 +17,9 @@ public class binomial_fact {
         
         int bincoeff = fact_n/(fact_r*fact_nmr);
         return bincoeff;
-        
-        
     }
-    
         public static void main(String args[]) {
-        
-       
-       
         System.out.println(binoFact(5, 2));
-
-
         
-    }
-    
+    } 
 }
-
-      
-    

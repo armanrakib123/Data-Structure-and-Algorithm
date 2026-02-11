@@ -1,4 +1,4 @@
-public class MyQueue {
+public class B_MyQueue {
     private int[] arr;
     private int front;
     private int rear;
@@ -6,7 +6,7 @@ public class MyQueue {
     private int currentSize;
 
     // Constructor to initialize the queue
-    public MyQueue(int size) {
+    public B_MyQueue(int size) {
         this.arr = new int[size];
         this.capacity = size;
         this.front = 0;
@@ -60,7 +60,7 @@ public class MyQueue {
     }
 
     public static void main(String[] args) {
-        MyQueue queue = new MyQueue(3);
+        B_MyQueue queue = new B_MyQueue(3);
 
         queue.enqueue(10); // 10 added
         queue.enqueue(20); // 20 added

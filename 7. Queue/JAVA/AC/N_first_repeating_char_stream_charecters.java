@@ -1,6 +1,6 @@
 import java.util.*;
 
-public class first_repeating_char_stream_charecters {
+public class N_first_repeating_char_stream_charecters {
 
     public static void work(String str) {
 

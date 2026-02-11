@@ -1,7 +1,7 @@
 import java.util.LinkedList;
 import java.util.Queue;
 
-public class StackUsingQueue {
+public class E_StackUsingQueue {
     Queue<Integer> q1 = new LinkedList<>();
     Queue<Integer> q2 = new LinkedList<>();
 
@@ -36,7 +36,7 @@ public class StackUsingQueue {
     }
 
     public static void main(String[] args) {
-        StackUsingQueue s = new StackUsingQueue();
+        E_StackUsingQueue s = new E_StackUsingQueue();
         s.push(10);
         s.push(20);
         s.push(30);

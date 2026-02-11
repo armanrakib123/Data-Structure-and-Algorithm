@@ -15,12 +15,6 @@ public class deci_to_binary {
     }
 
     public static void main(String args[]) {
-
-        binNum(999);
-        
-        
-    }
-
-
-    
+    binNum(999);   
+    }   
 }

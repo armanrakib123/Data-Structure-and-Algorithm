@@ -1,5 +1,5 @@
 import java.util.*;
-public class interLeave_elements {
+public class D_interLeave_elements {
 
     public static void inter_leave(Queue<Integer> q){
         Queue <Integer> firstHalf = new LinkedList<>();

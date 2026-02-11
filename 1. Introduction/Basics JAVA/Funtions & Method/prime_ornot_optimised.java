@@ -22,6 +22,5 @@ public class prime_ornot_optimised {
     public static void main(String args[]) {
         System.out.println("Was the number Prime  : "+prime(5675));
         
-    }
-    
+    }   
 }

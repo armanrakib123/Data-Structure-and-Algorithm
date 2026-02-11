@@ -14,13 +14,6 @@ public class else_if {
             System.out.println("You are a teenager");
             
         }else{System.out.println("You are a child.");
-
-        }
-
-
-
-
-        
-    }
-    
+        }   
+    }   
 }

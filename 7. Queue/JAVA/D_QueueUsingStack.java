@@ -1,6 +1,6 @@
 import java.util.Stack;
 
-public class QueueUsingStack {
+public class D_QueueUsingStack {
     Stack<Integer> s1 = new Stack<>();
     Stack<Integer> s2 = new Stack<>();
 
@@ -40,7 +40,7 @@ public class QueueUsingStack {
     }
 
     public static void main(String[] args) {
-        QueueUsingStack q = new QueueUsingStack();
+        D_QueueUsingStack q = new D_QueueUsingStack();
         q.enqueue(10);
         q.enqueue(20);
         q.enqueue(30);

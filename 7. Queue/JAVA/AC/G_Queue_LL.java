@@ -1,4 +1,4 @@
-public class Queue_LL {
+public class G_Queue_LL {
 
     static class Node{
 

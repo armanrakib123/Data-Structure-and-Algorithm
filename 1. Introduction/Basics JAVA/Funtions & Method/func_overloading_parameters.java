@@ -1,13 +1,8 @@
 public class func_overloading_parameters {
-
-
-    // function to calulate sum of 2 numbers
     public static int sum(int a, int b) {
         
         return a + b;
         }
-     
-    // function to calulate sum of 3 numbers
     public static int sum(int a, int b , int c) {
 
         return a+b+c;

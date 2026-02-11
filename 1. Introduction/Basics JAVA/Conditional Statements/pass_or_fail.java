@@ -7,10 +7,8 @@ public class pass_or_fail {
 
         int marks = sc.nextInt();
         
-         String result=(marks>=33)?("PASS"):"FAIL";
+        String result=(marks>=33)?("PASS"):"FAIL";
 
         System.out.println(result);
-
-        
     }
 }

@@ -22,10 +22,5 @@ public class largest_number_3 {
             System.out.println(c);
 
         }
-
-
-
-        
     }
-    
 }

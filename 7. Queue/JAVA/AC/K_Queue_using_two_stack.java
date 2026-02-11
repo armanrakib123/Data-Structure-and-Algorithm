@@ -1,5 +1,5 @@
 import java.util.*;
-public class Queue_using_two_stack {
+public class K_Queue_using_two_stack {
 
     static class Queue{
         

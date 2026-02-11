@@ -59,7 +59,7 @@ class LinearQueue {
         System.out.println();
     }
 }
-public class QueueExample{
+public class F_QueueExample{
     public static void main(String[] args) {
         LinearQueue q = new LinearQueue(5);
 

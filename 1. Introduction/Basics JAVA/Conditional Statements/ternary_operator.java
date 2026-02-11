@@ -4,6 +4,5 @@ public class ternary_operator {
         String a = (5>3)?"true":"False";
         
         System.out.println(a);
-    }
-    
+    }   
 }

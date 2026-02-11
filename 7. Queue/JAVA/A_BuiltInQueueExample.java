@@ -1,7 +1,7 @@
 import java.util.LinkedList;
 import java.util.Queue;
 
-public class BuiltInQueueExample {
+public class A_BuiltInQueueExample {
     public static void main(String[] args) {
         // LinkedList ক্লাস ব্যবহার করে একটি Queue তৈরি করা হলো
         Queue<String> ticketLine = new LinkedList<>();
@@ -10,6 +10,7 @@ public class BuiltInQueueExample {
         ticketLine.add("Person 1");
         ticketLine.add("Person 2");
         ticketLine.add("Person 3");
+        
         System.out.println("Queue after adding people: " + ticketLine); // আউটপুট: [Person 1, Person 2, Person 3]
 
         // 2. Dequeue (remove) অপারেশন
