@@ -1,21 +1,8 @@
 import java.util.Scanner;
 
 public class BinarSearch {
-    // The Max variable is to store maximum value of array..
     static int MAX = 10;
-
-    // The variable arr[] is the collection of same element where our elements are
-    // to be added.
-
-    // The variable first is the index of the array which starts with 0.
-
-    // The variable last is the index of the last element which is n-1.
-
-    // The variable key is thesearch elementwhich isto be searched...
-
-    // The variable mid will come from the first index + last index of array which
-    // is divided by 2.
-
+    
     public static void binarySearch(int arr[], int first, int last, int key) {
         int mid = (first + last) / 2;
         while (first <= last) {

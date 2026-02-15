@@ -1,11 +1,9 @@
-
 import java.util.*;
 
 public class BFS {
     private int V;
     private LinkedList<Integer> adj[];
 
-    // Create a graph
     BFS(int v) {
         V = v;
         adj = new LinkedList[v];
@@ -13,12 +11,10 @@ public class BFS {
             adj[i] = new LinkedList<Integer>();
     }
 
-    // Add edges to the graph
     void addEdge(int v, int w) {
         adj[v].add(w);
     }
 
-    // BFS algorithm
     void BFS_algorithm(int s) {
 
         boolean visited[] = new boolean[V];
@@ -43,7 +39,7 @@ public class BFS {
 
     public static void main(String args[]) {
         BFS g = new BFS(4);
-        /* Here Give Your Input */
+
         g.addEdge(0, 1);
         g.addEdge(0, 2);
         g.addEdge(1, 2);
