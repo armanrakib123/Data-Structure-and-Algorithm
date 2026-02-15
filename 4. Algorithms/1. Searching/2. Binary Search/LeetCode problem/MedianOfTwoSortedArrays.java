@@ -1,86 +1,142 @@
-/* (C) 2024 YourCompanyName */
-package binary_search;
+/*
+https://leetcode.com/explore/learn/card/binary-search/146/more-practices-ii/1040/
+There are two sorted arrays nums1 and nums2 of size m and n respectively.
+Find the median of the two sorted arrays. The overall run time complexity should be O(log (m+n)).
+You may assume nums1 and nums2 cannot be both empty.
+Example 1:
+nums1 = [1, 3]
+nums2 = [2]
+The median is 2.0
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
-/**
- * Created by gouthamvidyapradhan on 23/05/2017. There are two sorted arrays nums1 and nums2 of size
- * m and n respectively.
- *
- * <p>Find the median of the two sorted arrays. The overall run time complexity should be O(log
- * (m+n)).
- *
- * <p>Example 1: nums1 = [1, 3] nums2 = [2]
- *
- * <p>The median is 2.0 Example 2: nums1 = [1, 2] nums2 = [3, 4]
- *
- * <p>The median is (2 + 3)/2 = 2.5
- *
- * <p>Solution: Works in worst case time complexity of O(log min(m, n))
- *
- * <p>The basic idea is that if you are given two arrays A and B and know the length of each, you
- * can check whether an element A[i] is the median in constant time. Suppose that the median is
- * A[i]. Since the array is sorted, it is greater than exactly i − 1 values in array A. Then if it
- * is the median, it is also greater than exactly j = [n / 2] − (i − 1) elements in B. It requires
- * constant time to check if B[j] A[i] <= B[j + 1]. If A[i] is not the median, then depending on
- * whether A[i] is greater or less than B[j] and B[j + 1], you know that A[i] is either greater than
- * or less than the median. Thus you can binary search for A[i] in O(log N) worst-case time
+Example 2:
+nums1 = [1, 2]
+nums2 = [3, 4]
+The median is (2 + 3)/2 = 2.5
  */
 public class MedianOfTwoSortedArrays {
-  /**
-   * Main method
-   *
-   * @param args
-   * @throws Exception
-   */
-  public static void main(String[] args) throws Exception {
-    int[] A = {1, 2, 5, 8, 44, 45, 45};
-    int[] B = {1, 2, 3, 4, 5, 6, 7, 23, 23, 23, 33, 44, 45, 45, 56, 77, 5555};
-    System.out.println(new MedianOfTwoSortedArrays().findMedianSortedArrays(A, B));
-  }
 
-  /**
-   * Find median
-   *
-   * @param nums1 array one
-   * @param nums2 array two
-   * @return
-   */
-  public double findMedianSortedArrays(int[] nums1, int[] nums2) {
-    if (nums1.length > nums2.length)
-      return findMedianSortedArrays(nums2, nums1); // ensure always nums1 is the shortest array
-    int T = nums1.length + nums2.length, low = -1, high = -1;
-    int median = (T - 1) / 2;
-    boolean isOdd = false;
-    if ((T % 2) != 0) isOdd = true;
+    public static void main(String[] args) {
+        System.out.println("Answer is :" + findMedianSortedArrays(new int[]{1, 3}, new int[]{2}) + " should be [2.0].");
+        System.out.println("Answer is :" + findMedianSortedArrays_revision1(new int[]{1, 3}, new int[]{2}) + " should be [2.0].");
+//        System.out.println("Answer is :" + findMedianSortedArrays_revision2(new int[]{1, 3}, new int[]{2}) + " should be [2.0].");
 
-    int s = 0, e = nums1.length - 1;
-    while (s <= e) {
-      int m = s + (e - s) / 2;
-      if ((median - m - 1) < 0 || nums1[m] >= nums2[median - m - 1]) {
-        e = m - 1;
-        low = m;
-        high = median - m;
-      } else s = m + 1;
+        System.out.println("Answer is :" + findMedianSortedArrays(new int[0], new int[]{1}) + " should be [1.0].");
+        System.out.println("Answer is :" + findMedianSortedArrays_revision1(new int[0], new int[]{1}) + " should be [1.0].");
+//        System.out.println("Answer is :" + findMedianSortedArrays_revision2(new int[0], new int[]{1}) + " should be [1.0].");
+
+        System.out.println("Answer is :" + findMedianSortedArrays(new int[]{0, 0, 0, 0, 0}, new int[]{-1, 0, 0, 0, 0, 0, 1}) + " should be [0.0].");
+        System.out.println("Answer is :" + findMedianSortedArrays_revision1(new int[]{0, 0, 0, 0, 0}, new int[]{-1, 0, 0, 0, 0, 0, 1}) + " should be [0.0].");
+        System.out.println("Answer is :" + findMedianSortedArrays_revision2(new int[]{0, 0, 0, 0, 0}, new int[]{-1, 0, 0, 0, 0, 0, 1}) + " should be [0.0].");
     }
 
-    if (low == -1) {
-      if (isOdd) return nums2[median - nums1.length];
-      else return (double) (nums2[median - nums1.length] + nums2[median - nums1.length + 1]) / 2.0D;
-    } else {
-      if (isOdd) return nums1[low] < nums2[high] ? nums1[low] : nums2[high];
-      else {
-        // Always sorts maximum of 4 elements hence works in O(1)
-        List<Integer> list = new ArrayList<>();
-        list.add(nums1[low]);
-        if (low + 1 < nums1.length) list.add(nums1[low + 1]);
-        list.add(nums2[high]);
-        if (high + 1 < nums2.length) list.add(nums2[high + 1]);
-        Collections.sort(list);
-        return (double) (list.get(0) + list.get(1)) / 2.0;
-      }
+    private static double findMedianSortedArrays_revision2(int[] a, int[] b) {
+        int l1 = a.length, l2 = b.length, total = l1 + l2;
+        int max = total / 2;
+        int i = 0, j = 0;
+        int[] vals = {0, 0};
+        while (i < l1 && j < l2 && i + j <= max) {
+            if (a[i] <= b[j]) setVal(vals, a[i++]);
+            else setVal(vals, b[j++]);
+        }
+        while (i < l1 && i + j <= max) setVal(vals, a[i++]);
+        while (j < l2 && i + j <= max) setVal(vals, b[j++]);
+        double median = vals[0];
+        if (total % 2 == 0) {
+            median += vals[1];
+            median /= 2;
+        }
+        return median;
     }
-  }
+
+    private static void setVal(int[] nums, int val) {
+//        Move 1 index out and 0 index to 1.
+        nums[1] = nums[0];
+        nums[0] = val;
+    }
+
+    private static double findMedianSortedArrays_revision1(int[] A, int[] B) {
+        int alen = A.length, blen = B.length;
+        if (alen > blen) return findMedianSortedArrays_revision1(B, A);
+        boolean isODD = (alen + blen) % 2 != 0;
+        int apoint = alen / 2;
+//        Start form the start of the first array and loop till the end if the first array
+//        And try to find the possible intersection point, if there is none then exit.
+        while (apoint <= alen && apoint >= 0) {
+            int bpoint = ((alen + blen + 1) / 2) - apoint;
+            if (apoint > 0 && A[apoint - 1] > B[bpoint]) {
+                apoint--;
+            } else if (apoint < alen && A[apoint] < B[bpoint - 1]) {
+                apoint++;
+            } else {
+//                Get left max
+                int leftMax;
+                if (bpoint <= 0) {
+                    leftMax = A[apoint - 1];
+                } else if (apoint <= 0) {
+                    leftMax = B[bpoint - 1];
+                } else {
+                    leftMax = Math.max(A[apoint - 1], B[bpoint - 1]);
+                }
+                if (isODD) return leftMax;
+//                Get the right side value
+                int rightMin;
+                if (apoint == alen) {
+                    rightMin = B[bpoint];
+                } else if (bpoint >= blen) {
+                    rightMin = A[apoint];
+                } else {
+                    rightMin = Math.min(A[apoint], B[bpoint]);
+                }
+                return (double) (leftMax + rightMin) / 2;
+            }
+        }
+        return 0.0;
+    }
+
+    private static double findMedianSortedArrays(int[] A, int[] B) {
+        int m = A.length;
+        int n = B.length;
+        if (m > n) { // to ensure m<=n
+            int[] temp = A;
+            A = B;
+            B = temp;
+            int tmp = m;
+            m = n;
+            n = tmp;
+        }
+        int iMin = 0, iMax = m, halfLen = (m + n + 1) / 2;
+        while (iMin <= iMax) {
+            int i = (iMin + iMax) / 2;
+            int j = halfLen - i;
+            if (i < iMax && B[j - 1] > A[i]) {
+                iMin = i + 1; // i is too small
+            } else if (i > iMin && A[i - 1] > B[j]) {
+                iMax = i - 1; // i is too big
+            } else { // i is perfect
+                int maxLeft = 0;
+                if (i == 0) {
+                    maxLeft = B[j - 1];
+                } else if (j == 0) {
+                    maxLeft = A[i - 1];
+                } else {
+                    maxLeft = Math.max(A[i - 1], B[j - 1]);
+                }
+                if ((m + n) % 2 == 1) {
+                    return maxLeft;
+                }
+
+                int minRight = 0;
+                if (i == m) {
+                    minRight = B[j];
+                } else if (j == n) {
+                    minRight = A[i];
+                } else {
+                    minRight = Math.min(B[j], A[i]);
+                }
+
+                return (maxLeft + minRight) / 2.0;
+            }
+        }
+        return 0.0;
+    }
 }

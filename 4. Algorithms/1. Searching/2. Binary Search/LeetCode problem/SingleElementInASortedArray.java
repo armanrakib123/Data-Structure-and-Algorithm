@@ -1,57 +1,43 @@
-/* (C) 2024 YourCompanyName */
-package binary_search;
+/*
+    Created on:  May 12, 2020
+ */
 
 /**
- * Created by gouthamvidyapradhan on 30/01/2020 You are given a sorted array consisting of only
- * integers where every element appears exactly twice, except for one element which appears exactly
- * once. Find this single element that appears only once.
- *
- * <p>Example 1:
- *
- * <p>Input: [1,1,2,3,3,4,4,8,8] Output: 2 Example 2:
- *
- * <p>Input: [3,3,7,7,10,11,11] Output: 10
- *
- * <p>Note: Your solution should run in O(log n) time and O(1) space.
+ * Questions: https://leetcode.com/problems/single-element-in-a-sorted-array/
  */
 public class SingleElementInASortedArray {
-  public static void main(String[] args) {
-    int[] A = {3, 3, 7, 7, 10, 11, 11};
-    System.out.println(new SingleElementInASortedArray().singleNonDuplicate(A));
-  }
+    public static void main(String[] args) {
 
-  public int singleNonDuplicate(int[] nums) {
-    if (nums.length == 1) return nums[0];
-    int l = 0, h = nums.length - 1;
-    while (l <= h) {
-      int m = l + ((h - l) / 2);
-      int N = nums[m];
-      if (m + 1 >= nums.length) {
-        if (nums[m - 1] != N) {
-          return N;
-        }
-        h = m - 1;
-      } else if (m - 1 < 0) {
-        if (nums[m + 1] != N) {
-          return N;
-        }
-        l = m + 1;
-      } else {
-        if (m % 2 == 0) {
-          if (nums[m + 1] != N && nums[m - 1] != N) {
-            return N;
-          } else if (nums[m + 1] != N) {
-            h = m - 1;
-          } else l = m + 1;
-        } else {
-          if (nums[m + 1] != N && nums[m - 1] != N) {
-            return N;
-          } else if (nums[m - 1] != N) {
-            h = m - 1;
-          } else l = m + 1;
-        }
-      }
     }
-    return -1;
-  }
+
+    //    Time: LogN, space: 1
+    public static int singleNonDuplicate_optimal(int[] nums) {
+        int start = 0, end = nums.length - 1;
+//        Find which sid edo you have the invalid version.
+        while (start < end) {
+            int mid = start + (end - start) / 2;
+//            Since it is a sorted array, and each element is twice in the array. Mid should always point to even number.
+            if (mid % 2 == 1) mid--;
+//            If the mid and mid+1 element value is same. Then the order so far is correct, move towards right.
+            if (nums[mid] == nums[mid + 1]) start = mid + 2;
+            else end = mid;
+        }
+        return start == end ? nums[start] : -1;
+    }
+
+    //    Time: N, Space: 1
+    public static int singleNonDuplicate(int[] nums) {
+        if (nums.length < 2) return nums.length;
+        int p1 = 0, p2 = 1, len = nums.length;
+        while (p1 < len && p2 < len) {
+            if (nums[p1] != nums[p2]) {
+                return nums[p1];
+            } else {
+                p1 += 2;
+                p2 += 2;
+            }
+        }
+        if (p1 < len) return nums[p1];
+        return -1;
+    }
 }
