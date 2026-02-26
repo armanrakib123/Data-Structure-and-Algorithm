@@ -16,7 +16,5 @@ public class case_switch {
 
             default : System.out.println("The button you pressed is not in the system");
         }
-        
     }
-    
 }
