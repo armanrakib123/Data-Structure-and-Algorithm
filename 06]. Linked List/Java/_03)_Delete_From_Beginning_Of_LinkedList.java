@@ -1,7 +1,3 @@
-import java.util.*;
-import java.io.*;
-import java.lang.*;
-
 class Node{
         int data;
         Node next;
