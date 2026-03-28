@@ -12,7 +12,7 @@ class Reverse_Array {
             start++;
             end--;
         }
-        System.out.println("\t\t\t\tReversed Array: ");
+
         for (int i = 0; i < n; i++) {
             System.out.println("\t\t" + array[i] + " ");
         }
