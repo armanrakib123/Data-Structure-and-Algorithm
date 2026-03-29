@@ -1,5 +1,3 @@
-package ZZZZLinkedlist;
-
 class Node {
 
     int data;
@@ -11,23 +9,25 @@ class Node {
     }
 }
 
-public class C_InsertEnd {
+public class E_DeleteNode {
 
-    static Node insertEnd(Node head, int data){
+    static Node deleteNode(Node head, int key){
 
-        Node newNode = new Node(data);
+        if(head == null) return null;
 
-        if(head == null){
-            return newNode;
+        if(head.data == key){
+            return head.next;
         }
 
         Node temp = head;
 
-        while(temp.next != null){
+        while(temp.next != null && temp.next.data != key){
             temp = temp.next;
         }
 
-        temp.next = newNode;
+        if(temp.next != null){
+            temp.next = temp.next.next;
+        }
 
         return head;
     }
@@ -48,8 +48,9 @@ public class C_InsertEnd {
 
         Node head = new Node(10);
         head.next = new Node(20);
+        head.next.next = new Node(30);
 
-        head = insertEnd(head,30);
+        head = deleteNode(head,20);
 
         printList(head);
     }

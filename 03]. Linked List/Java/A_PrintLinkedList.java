@@ -1,5 +1,3 @@
-package ZZZZLinkedlist;
-
 class Node {
     int data;
     Node next;
@@ -10,18 +8,7 @@ class Node {
     }
 }
 
-public class B_InsertBeginning {
-
-    static Node insertFirst(Node head, int data){
-
-        Node newNode = new Node(data);
-
-        newNode.next = head;
-
-        head = newNode;
-
-        return head;
-    }
+public class A_PrintLinkedList {
 
     static void printList(Node head){
 
@@ -37,10 +24,14 @@ public class B_InsertBeginning {
 
     public static void main(String[] args){
 
-        Node head = new Node(20);
-        head.next = new Node(30);
+        Node n1 = new Node(10);
+        Node n2 = new Node(20);
+        Node n3 = new Node(30);
 
-        head = insertFirst(head,10);
+        n1.next = n2;
+        n2.next = n3;
+
+        Node head = n1;
 
         printList(head);
     }

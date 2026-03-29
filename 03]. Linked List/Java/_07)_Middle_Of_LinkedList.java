@@ -1,7 +1,3 @@
-import java.util.*;
-import java.io.*;
-import java.lang.*;
-
 class Node{
         int data;
         Node next;
@@ -18,24 +14,24 @@ class Test {
         Node head=new Node(10);
     	head.next=new Node(20);
     	head.next.next=new Node(30);
+    	head.next.next.next=new Node(40);
+    	head.next.next.next.next=new Node(50);
     	printlist(head);
-    	System.out.println("Position of element in Linked List: "+search(head,20));
+    	System.out.print("Position of element in Linked List: ");
+    	printMiddle(head);
     	
     } 
     
-    static int search(Node head, int x){
-        int pos=1;
-        Node curr=head;
-        while(curr!=null){
-            if(curr.data==x)
-                return pos;
-            else{
-                pos++;
-                curr=curr.next;
-            }
+    static void printMiddle(Node head){
+        if(head==null)return;
+        Node slow=head,fast=head;
+        while(fast!=null&&fast.next!=null){
+            slow=slow.next;
+            fast=fast.next.next;
         }
-        return -1;
+        System.out.print(slow.data);
     }
+    
     public static void printlist(Node head){
         Node curr=head;
         while(curr!=null){
