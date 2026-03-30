@@ -1,9 +1,7 @@
 import java.util.Stack;
-public class Stacks
-{
-    public static void main(String[] args)
-    {
-        Stack<Integer> S = new Stack<Integer>();
+public class Stacks{
+    public static void main(String[] args){
+        Stack<Integer> S = new Stack<>();
         S.push(1);
         S.push(2);
         S.push(3);
