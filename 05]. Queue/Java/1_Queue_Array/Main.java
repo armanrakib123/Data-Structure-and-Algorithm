@@ -13,7 +13,5 @@ public class Main {
         //queueArray.delete();
         System.out.println(queueArray.isEmpty());
         System.out.println(queueArray.isFull());
-
-
     }
 }
